@@ -120,9 +120,10 @@ export default function Home() {
     } else if (e.key == 'Enter') {
       e.preventDefault();
     }
+  };
 
-  // handle PDF upload
-  async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  // handle PDF upload – defined as a separate function (outside handleEnter)
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     // Only accept pdf
@@ -155,7 +156,6 @@ export default function Home() {
       // reset file input value
       e.target.value = '';
     }
-  }
   };
 
   return (
