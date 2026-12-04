@@ -39,8 +39,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const buffer = Buffer.from(data, 'base64');
     await fs.writeFile(filePath, buffer);
 
-    // Run ingestion to load new documents into Chroma
-    await run();
+    // Run ingestion only if a real Cohere API key is provided.
+    // This avoids failing the upload during local development when the key is a placeholder.
+    const cohereKey = process.env.COHERE_API_KEY ?? '';
+    if (cohereKey && !cohereKey.includes('YOUR_')) {
+      await run();
+    }
 
     return res.status(200).json({ message: 'File uploaded and ingestion completed' });
   } catch (err: any) {

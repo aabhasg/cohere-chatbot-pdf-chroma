@@ -174,7 +174,6 @@ export default function Home() {
                   if (message.type === 'apiMessage') {
                     icon = (
                       <Image
-                        key={index}
                         src="/bot-image.png"
                         alt="AI"
                         width="40"
@@ -187,7 +186,6 @@ export default function Home() {
                   } else {
                     icon = (
                       <Image
-                        key={index}
                         src="/usericon.png"
                         alt="Me"
                         width="30"
@@ -203,44 +201,36 @@ export default function Home() {
                         : styles.usermessage;
                   }
                   return (
-                    <>
-                      <div key={`chatMessage-${index}`} className={className}>
+                    <React.Fragment key={index}>
+                      <div className={className}>
                         {icon}
                         <div className={styles.markdownanswer}>
-                          <ReactMarkdown>
-                            {message.message}
-                          </ReactMarkdown>
+                          <ReactMarkdown>{message.message}</ReactMarkdown>
                         </div>
                       </div>
                        {message.sourceDocs && (
-                         <div
-                           className="p-5"
-                           key={`sourceDocsAccordion-${index}`}
-                         >
-                           <Accordion
-                             type="single"
-                             collapsible
-                             className="flex-col"
-                           >
-                             {message.sourceDocs.map((doc, docIndex) => (
-                               <AccordionItem key={`messageSourceDocs-${docIndex}`} value={`item-${docIndex}`}>
-                                 <AccordionTrigger>
-                                   <h3>Source {docIndex + 1}</h3>
-                                 </AccordionTrigger>
-                                 <AccordionContent>
-                                   <ReactMarkdown>
-                                     {doc.pageContent}
-                                   </ReactMarkdown>
-                                   <p className="mt-2">
-                                     <b>Source:</b> {doc.metadata.source}
-                                   </p>
-                                 </AccordionContent>
-                               </AccordionItem>
-                             ))}
-                           </Accordion>
-                         </div>
-                       )}
-                    </>
+                         <div className="p-5" key={`sourceDocsAccordion-${index}`}> 
+                          <Accordion type="single" collapsible className="flex-col">
+                            {message.sourceDocs.map((doc, docIndex) => (
+                              <AccordionItem
+                                key={`messageSourceDocs-${docIndex}`}
+                                value={`item-${docIndex}`}
+                              >
+                                <AccordionTrigger>
+                                  <h3>Source {docIndex + 1}</h3>
+                                </AccordionTrigger>
+                                <AccordionContent>
+                                  <ReactMarkdown>{doc.pageContent}</ReactMarkdown>
+                                  <p className="mt-2">
+                                    <b>Source:</b> {doc.metadata.source}
+                                  </p>
+                                </AccordionContent>
+                              </AccordionItem>
+                            ))}
+                          </Accordion>
+                        </div>
+                      )}
+                    </React.Fragment>
                   );
                 })}
               </div>
