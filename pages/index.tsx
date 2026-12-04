@@ -248,6 +248,12 @@ export default function Home() {
                       onChange={handleUpload}
                       className="border rounded p-1"
                     />
+                      {uploading && (
+                        <span className="ml-2 flex items-center">
+                          <LoadingDots color="#000" />
+                          <span className="ml-1 text-sm">Uploading & ingesting...</span>
+                        </span>
+                      )}
                   </div>
                   <textarea
                     disabled={loading}
