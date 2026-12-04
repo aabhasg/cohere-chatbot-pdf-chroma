@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import Layout from '@/components/layout';
+import { Buffer } from 'buffer';
 import styles from '@/styles/Home.module.css';
 import { Message } from '@/types/chat';
 import Image from 'next/image';
@@ -16,6 +17,7 @@ import {
 export default function Home() {
   const [query, setQuery] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
+  const [uploading, setUploading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [messageState, setMessageState] = useState<{
     messages: Message[];
@@ -118,6 +120,42 @@ export default function Home() {
     } else if (e.key == 'Enter') {
       e.preventDefault();
     }
+
+  // handle PDF upload
+  async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    // Only accept pdf
+    if (file.type !== 'application/pdf') {
+      alert('Please select a PDF file');
+      return;
+    }
+    setUploading(true);
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const base64 = Buffer.from(arrayBuffer).toString('base64');
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name: file.name, data: base64 }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'Upload failed');
+      }
+      // optionally: show success message
+      alert('File uploaded and ingestion started');
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || 'Error uploading file');
+    } finally {
+      setUploading(false);
+      // reset file input value
+      e.target.value = '';
+    }
+  }
   };
 
   return (
@@ -210,6 +248,17 @@ export default function Home() {
             <div className={styles.center}>
               <div className={styles.cloudform}>
                 <form onSubmit={handleSubmit}>
+                  <div className="flex items-center mb-2">
+                    <label className="mr-2" htmlFor="pdfUpload">Upload PDF:</label>
+                    <input
+                      id="pdfUpload"
+                      type="file"
+                      accept=".pdf"
+                      disabled={uploading || loading}
+                      onChange={handleUpload}
+                      className="border rounded p-1"
+                    />
+                  </div>
                   <textarea
                     disabled={loading}
                     onKeyDown={handleEnter}
