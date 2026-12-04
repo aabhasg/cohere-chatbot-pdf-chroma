@@ -23,9 +23,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
-.env*.local
-.env
+# local env files (uncommented to track .env in repository for demo purposes)
+# .env*.local
+# .env
 
 # vercel
 .vercel
