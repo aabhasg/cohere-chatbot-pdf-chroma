@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Layout from '@/components/layout';
 import { Buffer } from 'buffer';
 import styles from '@/styles/Home.module.css';
