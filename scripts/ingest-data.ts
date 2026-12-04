@@ -23,6 +23,16 @@ function getPdfPaths(dir: string): string[] {
 
 export const run = async () => {
   try {
+    // Guard against placeholder keys during local dev
+    if (!COHERE_API_KEY || COHERE_API_KEY.includes('YOUR_')) {
+      console.warn('Cohere API key not configured (placeholder). Skipping ingestion.');
+      return;
+    }
+    if (!COLLECTION_NAME || COLLECTION_NAME.includes('YOUR_')) {
+      console.warn('Collection name not configured (placeholder). Skipping ingestion.');
+      return;
+    }
+
     /* Load raw docs from all PDF files in the directory */
     const pdfPaths = getPdfPaths(filePath);
     console.log(`Found ${pdfPaths.length} PDF file(s):`, pdfPaths);
