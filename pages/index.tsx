@@ -221,9 +221,10 @@ export default function Home() {
                                 </AccordionTrigger>
                                 <AccordionContent>
                                   <ReactMarkdown>{doc.pageContent}</ReactMarkdown>
-                                  <p className="mt-2">
-                                    <b>Source:</b> {doc.metadata.source}
-                                  </p>
+                                   <p className="mt-2">
+                                     <b>Source:</b> {doc.metadata.source}
+                                     {doc.metadata.page ? `, page ${doc.metadata.page}` : ''}
+                                   </p>
                                 </AccordionContent>
                               </AccordionItem>
                             ))}

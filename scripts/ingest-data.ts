@@ -54,8 +54,18 @@ export const run = async () => {
       chunkOverlap: 200,
     });
 
-    const docs = await textSplitter.splitDocuments(rawDocs);
+    let docs = await textSplitter.splitDocuments(rawDocs);
     console.log(`Split into ${docs.length} chunk(s)`);
+
+    // Attach a simple incremental page/chunk number to each document's metadata.
+    // This allows the front‑end to display a citation like "Source: file.pdf, page 3".
+    docs = docs.map((doc, idx) => {
+      // Preserve existing metadata and add a `page` field (1‑based index).
+      return new Document({
+        pageContent: doc.pageContent,
+        metadata: { ...doc.metadata, page: idx + 1 },
+      });
+    });
 
     console.log('Creating vector store...');
 
